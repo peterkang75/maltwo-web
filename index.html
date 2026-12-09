@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"><title>말투 - 다른 언어는 없다. 말투가 다를 뿐.</title><meta name="description" content="한글로 쓰면 그 자리에서 자연스러운 영어로 바꿔 주는 아이폰 키보드"></head><body>
+<header><img src="icon.png" alt=""><a class="home" href="index.html">말투</a><nav><a href="support.html">도움말</a><a href="privacy.html">개인정보</a></nav></header>
+<main>
+<section class="hero split">
+<div>
+<span class="eyebrow">아이폰 번역 키보드</span>
+<h1>한글로 치면,<br>영어로 보내지는 키보드</h1>
+<p>번역 앱이 아니라 키보드예요. 카톡, 왓츠앱, 메일 어디서든 평소처럼 한글로 채팅하다가 번역 키만 누르면, 입력창의 글이 그 자리에서 자연스러운 영어로 바뀌어 보내져요.</p>
+</div>
+<div class="phone" aria-label="채팅방에서 한글로 친 글이 번역 키를 누르자 영어로 바뀌어 전송되는 모습">
+<div class="screen">
+<div class="chat" id="chat"><div class="msg them">Hey! Are we still on for tomorrow?</div></div>
+<div class="inputbar"><div class="field" id="field"><span id="typed"></span><span class="caret"></span></div></div>
+<div class="kb" aria-hidden="true">
+<div class="row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="row"><i class="gray"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="gray"></i></div>
+<div class="row"><i class="gray"></i><i class="wide"></i><i class="go" id="go">번역</i></div>
+</div>
+</div>
+</div>
+</section>
+<h2>번역 앱과 무엇이 다른가요?</h2>
+<div class="steps">
+<div class="card"><b>번역 앱</b><ol><li>번역 앱을 열고</li><li>한글을 쓰고</li><li>결과를 복사해</li><li>채팅앱에 돌아와 붙여넣기</li></ol></div>
+<div class="card ours"><b>말투 키보드</b><ol><li>채팅창에서 한글로 치고</li><li>번역 키 누르기</li></ol><span>앱을 오갈 필요가 없어요.</span></div>
+</div>
+<h2>이렇게 써요</h2>
+<div class="cards">
+<div class="card"><b>1. 한글로 써요</b><span>카톡, 왓츠앱, 메일 어디서든 평소처럼 한글로.</span></div>
+<div class="card"><b>2. 번역 키를 눌러요</b><span>엔터 자리의 번역 키를 누르면 입력창의 글이 영어로 바뀌어요.</span></div>
+<div class="card"><b>3. 그대로 보내요</b><span>앱을 오갈 필요도, 복사해 붙일 필요도 없어요.</span></div>
+</div>
+<h2>말투까지 고를 수 있어요</h2>
+<div class="cards">
+<div class="card"><b>그대로</b><span>내가 쓴 느낌 그대로.</span></div>
+<div class="card"><b>캐주얼하게</b><span>친구에게 말하듯 편하게.</span></div>
+<div class="card"><b>전문적이게</b><span>업무 메일에 맞게 정중하게.</span></div>
+</div>
+<h2>쓸수록 내 말투가 돼요</h2>
+<div class="cards">
+<div class="card"><b>나만의 사전</b><span>친구 이름, 회사 용어를 내가 정한 영어로 옮겨요.</span></div>
+<div class="card"><b>자주 쓰는 단어 추천</b><span>내가 자주 쓰는 말을 휴대폰이 기억해 먼저 보여 줘요.</span></div>
+<div class="card"><b>앞뒤 맥락 반영</b><span>방금 보낸 메시지를 참고해 더 자연스럽게 옮겨요.</span></div>
+</div>
+<h2>먼저 써 보세요</h2>
+<p>처음 7일은 마음껏 무료로 써 보세요. 그 뒤에도 하루 15번까지는 무료예요. 더 많이 쓰고 싶을 때만 구독하면 돼요.</p>
+<section class="closing"><p>다른 언어는 없다.<br>말투가 다를 뿐.</p></section>
+</main>
+<script>
+const scenes = [
+  ["응 내일 7시 그대로 괜찮아! 조금 늦을 수도 있어", "Yeah, 7 tomorrow still works! I might be a little late though."],
+  ["오늘 정말 즐거웠어. 다음엔 내가 밥 살게", "Had such a great time today. Dinner's on me next time!"],
+];
+const chat = document.getElementById("chat"), typed = document.getElementById("typed"),
+      field = document.getElementById("field"), go = document.getElementById("go");
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function play() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { typed.textContent = scenes[0][0]; return; }
+  for (let i = 0; ; i = (i + 1) % scenes.length) {
+    const [ko, en] = scenes[i];
+    for (const ch of ko) { typed.textContent += ch; await wait(110); }
+    await wait(600);
+    go.classList.add("press"); await wait(160); go.classList.remove("press");
+    field.classList.add("flash"); typed.textContent = en; await wait(300); field.classList.remove("flash");
+    await wait(1300);
+    const m = document.createElement("div"); m.className = "msg me new"; m.textContent = en; chat.append(m);
+    typed.textContent = "";
+    while (chat.children.length > 4) chat.firstElementChild.remove();
+    await wait(1800);
+  }
+}
+play();
+</script>
+<footer>말투(Maltwo) · 문의 <a href="mailto:peterkang75@gmail.com">peterkang75@gmail.com</a></footer></body></html>
