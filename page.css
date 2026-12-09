@@ -12,7 +12,7 @@ body.page { background:#fff; }
 .page .small { font-size:15px; }
 .lead { display:grid; gap:40px; align-items:center; padding:28px 0 56px; }
 .lead .lede { font-size:19px; }
-.show { display:grid; gap:36px; align-items:center; padding:56px 0; border-top:1px solid var(--line); }
+.show { display:grid; gap:36px; align-items:center; padding:56px 0; }
 .show h2 { margin-bottom:12px; }
 @media (min-width:860px) {
   .lead { grid-template-columns:1fr 320px; gap:72px; padding:64px 0 104px; }
@@ -21,11 +21,12 @@ body.page { background:#fff; }
 .lead .mp { width:300px; }
 .lead .mp .ms { height:520px; }
 .list { list-style:none; margin:8px 0 0; padding:0; max-width:40em; }
-.list li { padding:18px 0; border-top:1px solid var(--line); display:grid; gap:2px; }
-.list li:last-child { border-bottom:1px solid var(--line); }
+.list li { padding:16px 0; display:grid; gap:2px; }
+.list li + li { border-top:1px solid var(--line); }
+.list li:first-child { padding-top:4px; }
 .list b { font-size:17px; font-weight:700; }
 .list span { color:var(--slate); font-size:16px; }
-.block { padding:56px 0; border-top:1px solid var(--line); }
+.block { padding:56px 0; }
 @media (min-width:860px) { .block { padding:96px 0; display:grid; grid-template-columns:320px 1fr; gap:72px; } }
 .groups { display:grid; gap:28px 48px; }
 @media (min-width:600px) { .groups { grid-template-columns:1fr 1fr; } }
@@ -33,6 +34,6 @@ body.page { background:#fff; }
 .groups ul { margin:0; padding-left:18px; color:var(--slate); font-size:16px; line-height:1.9; }
 .button { display:inline-block; margin-top:28px; background:var(--blue); color:#fff; font-weight:700; font-size:16px; padding:15px 26px; border-radius:12px; text-decoration:none; }
 .button:focus-visible, .page a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
-.sign { padding:96px 0 40px; border-top:1px solid var(--line); }
+.sign { padding:80px 0 40px; }
 .sign p { font-size:clamp(30px, 5vw, 48px); line-height:1.25; letter-spacing:-.03em; font-weight:800; color:var(--ink); margin:0; max-width:none; }
 .page footer { border-top:0; padding-top:0; }
