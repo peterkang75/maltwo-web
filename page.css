@@ -68,3 +68,5 @@ html { scroll-behavior:smooth; }
 .hero-video { margin:0; width:100%; max-width:1000px; }
 .hero-video video { display:block; width:100%; aspect-ratio:16/9; border-radius:18px; background:#F4F2EE; border:1px solid #E7E2D8; box-shadow:0 30px 70px -30px rgba(18,21,28,.28); }
 @media (min-width:860px) { .lead.vid { padding:48px 0 96px; } }
+.hero-video .v-tall { display:none; aspect-ratio:9/16; max-width:400px; margin:0 auto; }
+@media (max-width:600px) { .hero-video .v-wide { display:none; } .hero-video .v-tall { display:block; } }
