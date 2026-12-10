@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../icon.png">
+<title>말투 시험장</title>
+<style>
+  /* Test bench for the keyboard: every field type and a fake chat, nothing leaves the phone. */
+  :root { --ink:#1E2A44; --slate:#5B6478; --line:#E4E7EE; --blue:#2F6BFF; --soft:#F4F6FA; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color:var(--ink); background:#fff; -webkit-text-size-adjust:100%; }
+  main { max-width:560px; margin:0 auto; padding:20px 16px 120px; }
+  h1 { font-size:26px; margin:4px 0 6px; letter-spacing:-.02em; }
+  h2 { font-size:19px; margin:0 0 4px; letter-spacing:-.01em; }
+  p { color:var(--slate); line-height:1.6; margin:0 0 10px; font-size:15px; }
+  section { border:1px solid var(--line); border-radius:16px; padding:16px; margin:16px 0; }
+  label { display:block; font-weight:600; font-size:15px; margin:14px 0 6px; }
+  label small { font-weight:400; color:var(--slate); }
+  input, textarea { width:100%; font:inherit; font-size:17px; color:var(--ink); padding:12px 14px; border:1px solid #CBD2DE; border-radius:12px; background:#fff; }
+  input:focus, textarea:focus { outline:2px solid var(--blue); outline-offset:1px; border-color:transparent; }
+  textarea { min-height:110px; resize:vertical; line-height:1.5; }
+  button { font:inherit; font-size:16px; font-weight:600; border:0; border-radius:12px; padding:12px 16px; background:var(--blue); color:#fff; }
+  button.plain { background:var(--soft); color:var(--ink); }
+  .try { background:var(--soft); border-radius:12px; padding:10px 12px; margin:8px 0 0; font-size:15px; line-height:1.7; color:var(--ink); }
+  .try b { font-weight:600; }
+  /* Fake chat */
+  .chat { background:var(--soft); border-radius:12px; padding:10px; min-height:90px; max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:6px; }
+  .chat .empty { color:var(--slate); font-size:14px; margin:auto; }
+  .bubble { align-self:flex-end; background:#DCE6FF; border-radius:16px 16px 4px 16px; padding:8px 12px; max-width:85%; white-space:pre-wrap; word-break:break-word; font-size:16px; }
+  .bubble time { display:block; font-size:11px; color:var(--slate); margin-top:2px; text-align:right; }
+  .composer { display:flex; gap:8px; margin-top:10px; align-items:flex-end; }
+  .composer input, .composer textarea { flex:1; min-height:0; }
+  .composer textarea { height:48px; min-height:48px; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:15px; color:var(--slate); }
+  .row input[type=checkbox] { width:22px; height:22px; margin:0; }
+  /* Checklist */
+  .check { list-style:none; padding:0; margin:6px 0 0; }
+  .check li { border-top:1px solid var(--line); }
+  .check li:first-child { border-top:0; }
+  .check label { display:flex; gap:10px; align-items:flex-start; margin:0; padding:10px 0; font-weight:400; }
+  .check input { width:22px; height:22px; flex:none; margin:1px 0 0; }
+  .check b { font-weight:600; }
+  .check span { display:block; color:var(--slate); font-size:14px; line-height:1.5; }
+  .check input:checked + div { opacity:.5; }
+  .group { font-size:13px; font-weight:700; color:var(--slate); margin:16px 0 0; }
+  .count { font-size:14px; color:var(--slate); }
+  .note { font-size:13px; color:var(--slate); text-align:center; margin-top:24px; }
+</style>
+</head>
+<body>
+<main>
+<h1>말투 시험장</h1>
+<p>키보드 기능을 하나씩 눌러 보는 곳이에요. 여기 쓴 글은 어디에도 보내지 않아요. 체크 표시만 이 휴대폰에 남아요.</p>
+
+<section id="chat-section">
+  <h2>1. 메시지 보내기 (카톡 대신)</h2>
+  <p>보내기를 누르면 칸이 비워져요. 키보드는 이걸 "보냈다"로 알아채고, 단어를 배우고, 다음 번역 때 앞 대화로 참고해요.</p>
+  <div class="chat" id="chat" aria-live="polite"><span class="empty">보낸 메시지가 여기에 쌓여요.</span></div>
+  <form class="composer" id="composer">
+    <input id="message" type="text" enterkeyhint="send" autocomplete="off" placeholder="메시지 입력" aria-label="메시지">
+    <button type="submit">보내기</button>
+  </form>
+  <div class="row"><input type="checkbox" id="enterSends" checked><label for="enterSends" style="margin:0;font-weight:400">엔터로 보내기 (카톡 "엔터키로 메시지 전송"처럼)</label></div>
+  <div class="try">
+    <b>해 볼 것</b><br>
+    · "응 내일 7시 괜찮아" 쓰고 번역 → 엔터 한 번 더 → 영어로 보내져요<br>
+    · "회사 도착했어" 보낸 뒤 "옥상에 있어" 번역 → 묻지 않고 바로 옮기면 앞 대화 참고 성공<br>
+    · "감사합니당~"을 두 번 보낸 뒤 "감사ㅎ"까지 치면 추천 줄에 떠요<br>
+    · "내일" 두 번 보낸 뒤 "내일 " 다음에 오는 말이 추천돼요
+  </div>
+  <div class="row"><button type="button" class="plain" id="clearChat">대화 지우기</button></div>
+</section>
+
+<section>
+  <h2>2. 번역</h2>
+  <label for="translate">자유롭게 쓰기 <small>(여러 줄)</small></label>
+  <textarea id="translate" placeholder="한글로 쓰고 엔터 자리의 번역 키를 눌러 보세요"></textarea>
+  <div class="try">
+    <b>먼저 묻기</b> "거기 있어", "옥상에 있어", "그거 해" (서버가 가끔만 물어요)<br>
+    <b>나만의 사전</b> 설정에서 "해리 = Harry" 넣고 "해리 어디야"<br>
+    <b>새 이름 후보</b> "민수 왔어" 번역 → 설정의 나만의 사전에 후보<br>
+    <b>말투</b> 번역 키 꾹 → 위로 밀어 캐주얼 / 전문적<br>
+    <b>되돌리기</b> 번역 뒤 추천 줄의 "원문으로"<br>
+    <b>맞춤법</b> "됬어", "할께", "몇일" 치면 추천 줄에 고친 말
+  </div>
+</section>
+
+<section>
+  <h2>3. 칸 종류별</h2>
+  <p>칸마다 키보드가 다르게 떠야 해요.</p>
+  <label for="email">이메일 <small>("?" 자리에 "@", 영어 자판으로 시작)</small></label>
+  <input id="email" type="email" autocomplete="off" placeholder="name@example.com">
+  <label for="url">웹 주소 <small>("/"와 ".com" 키)</small></label>
+  <input id="url" type="url" autocomplete="off" placeholder="maltwo.app">
+  <label for="search">검색 <small>(엔터 자리가 "검색")</small></label>
+  <input id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="검색어">
+  <label for="tel">전화번호 <small>(숫자 자판)</small></label>
+  <input id="tel" type="tel" autocomplete="off" placeholder="010-0000-0000">
+  <label for="number">숫자 <small>(숫자 자판)</small></label>
+  <input id="number" type="text" inputmode="numeric" autocomplete="off" placeholder="1234">
+  <label for="password">비밀번호 <small>(번역 키가 안 나오고, 단어도 배우지 않아야 정상)</small></label>
+  <input id="password" type="password" autocomplete="new-password" placeholder="아무거나 쳐 보세요">
+  <label for="next">다음 칸으로 <small>(엔터 자리가 "다음")</small></label>
+  <input id="next" type="text" enterkeyhint="next" autocomplete="off" placeholder="엔터를 누르면 아래 칸으로">
+  <label for="done">마지막 칸 <small>(엔터 자리가 "완료")</small></label>
+  <input id="done" type="text" enterkeyhint="done" autocomplete="off" placeholder="엔터를 누르면 키보드가 닫혀요">
+</section>
+
+<section>
+  <h2>4. 확인 목록</h2>
+  <p class="count" id="count"></p>
+  <div id="checklist"></div>
+  <div class="row"><button type="button" class="plain" id="resetChecks">체크 모두 지우기</button></div>
+</section>
+
+<p class="note">말투 키보드 시험용 페이지예요. 링크를 아는 사람만 볼 수 있어요.</p>
+</main>
+
+<script>
+  // Fake chat: the field empties on send, which is how the keyboard notices a sent message.
+  const chat = document.getElementById("chat"), composer = document.getElementById("composer");
+  let message = document.getElementById("message");
+  const sent = JSON.parse(sessionStorage.getItem("lab-chat") || "[]");
+  function renderChat() {
+    chat.replaceChildren();
+    if (!sent.length) { const e = document.createElement("span"); e.className = "empty"; e.textContent = "보낸 메시지가 여기에 쌓여요."; chat.append(e); return; }
+    for (const m of sent) {
+      const b = document.createElement("div"); b.className = "bubble"; b.textContent = m.text;
+      const t = document.createElement("time"); t.textContent = m.at; b.append(t); chat.append(b);
+    }
+    chat.scrollTop = chat.scrollHeight;
+  }
+  function send() {
+    const text = message.value.trim();
+    if (!text) return;
+    sent.push({ text, at: new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) });
+    sessionStorage.setItem("lab-chat", JSON.stringify(sent));
+    message.value = ""; renderChat(); message.focus();
+  }
+  composer.addEventListener("submit", e => { e.preventDefault(); send(); });
+  // Enter-to-send off: a multi-line box where Enter is a new line, as in KakaoTalk with the option off.
+  document.getElementById("enterSends").addEventListener("change", e => {
+    const next = document.createElement(e.target.checked ? "input" : "textarea");
+    next.id = "message"; next.autocomplete = "off"; next.placeholder = "메시지 입력"; next.setAttribute("aria-label", "메시지");
+    if (e.target.checked) { next.type = "text"; next.enterKeyHint = "send"; } else { next.enterKeyHint = "enter"; }
+    next.value = message.value; message.replaceWith(next); message = next;
+  });
+  document.getElementById("clearChat").addEventListener("click", () => { sent.length = 0; sessionStorage.removeItem("lab-chat"); renderChat(); });
+  renderChat();
+  document.getElementById("next").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("done").focus(); } });
+  document.getElementById("done").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
+
+  // Checklist: the features on maltwo.app, ticked on this phone only.
+  const groups = [
+    ["자판", [
+      ["두벌식, 천지인, 모아키", "설정 → 한글 자판에서 바꿔 가며 쳐 보기"],
+      ["누른 글자 크게 보기", "키를 누르면 위에 크게. 설정에서 끌 수 있음"],
+      ["Shift 두 번으로 대문자 고정", "영어 자판에서 Shift를 빠르게 두 번"],
+      ["키 높이 조절", "설정의 키 높이 막대"],
+      ["숫자 줄 끄고 켜기", "끄면 윗줄 글자를 꾹 눌러 숫자"],
+    ]],
+    ["입력 도우미", [
+      ["추천 단어 세 칸", "보낸 말에서 배운 단어, 맞춤법 고침, 다음 단어"],
+      ["나만의 단축어", "설정에서 줄임말 등록 → 치면 추천 줄에 긴 문구"],
+      ["스페이스 두 번에 마침표", "단어 뒤에서 스페이스 빠르게 두 번"],
+      ["추천 줄 끄고 켜기", "설정의 추천 줄 스위치"],
+    ]],
+    ["편집", [
+      ["스페이스 꾹 눌러 커서 이동", "누른 채 옆으로 천천히"],
+      ["스페이스 옆으로 밀어 한영 전환", "빠르게 휙. 스페이스에 잠깐 언어 이름"],
+      ["영어 키 꾹 눌러 é, ñ", "a, e, o, u, i를 꾹"],
+      ["!#1에서 밀어 기호 입력", "누른 채 기호 위로 밀고 떼면 하나 입력 후 글자로"],
+      ["마침표 꾹 눌러 .com", "영어 자판의 . 를 꾹"],
+    ]],
+    ["입력칸에 맞춰", [
+      ["이메일 칸의 @", "3번의 이메일 칸"],
+      ["주소 칸의 / 와 .com", "3번의 웹 주소 칸"],
+      ["이모지", "? 키를 꾹 → 그 자리에서 떼기"],
+    ]],
+    ["번역", [
+      ["번역 키", "한글을 쓰면 엔터 자리가 파란 번역 키"],
+      ["원문으로", "번역 뒤 추천 줄 왼쪽"],
+      ["실패하면 원문 그대로", "비행기 모드에서 번역 → 한글이 그대로 남아야 함"],
+      ["말투 고르기", "번역 키 꾹 → 위로 밀어 고르기"],
+      ["한국어로 보내기, 번역 끄기", "같은 메뉴"],
+      ["엔터로 바로 보내기", "1번에서 번역 후 엔터 한 번 더"],
+      ["먼저 묻기", "애매한 문장에서 보기 화면"],
+      ["방금 보낸 말 참고", "1번에서 보낸 뒤 이어지는 말 번역"],
+      ["나만의 사전", "설정에서 이름 등록 → 번역에 그대로"],
+      ["새 이름 후보", "\"사전 후보 1개\" 안내 → 설정에서 맞아요"],
+    ]],
+    ["그 밖에", [
+      ["쓸수록 내 말 배우기", "1번에서 같은 말 두 번 보낸 뒤 앞글자만"],
+      ["이모지 키 꾹 눌러 설정", "? 키 꾹 → 톱니바퀴로 밀어 떼기"],
+      ["추천 줄 톱니바퀴", "추천 줄 오른쪽 끝"],
+      ["비밀번호 칸에서는 번역 안 함", "3번의 비밀번호 칸"],
+    ]],
+  ];
+  const done = new Set(JSON.parse(localStorage.getItem("lab-checks") || "[]"));
+  const list = document.getElementById("checklist"), count = document.getElementById("count");
+  let total = 0;
+  for (const [title, items] of groups) {
+    const g = document.createElement("p"); g.className = "group"; g.textContent = title; list.append(g);
+    const ul = document.createElement("ul"); ul.className = "check";
+    for (const [name, how] of items) {
+      total++;
+      const li = document.createElement("li"), label = document.createElement("label"), box = document.createElement("input"), text = document.createElement("div");
+      box.type = "checkbox"; box.checked = done.has(name);
+      box.addEventListener("change", () => { box.checked ? done.add(name) : done.delete(name); localStorage.setItem("lab-checks", JSON.stringify([...done])); updateCount(); });
+      const b = document.createElement("b"); b.textContent = name; const s = document.createElement("span"); s.textContent = how;
+      text.append(b, s); label.append(box, text); li.append(label); ul.append(li);
+    }
+    list.append(ul);
+  }
+  function updateCount() { count.textContent = `${done.size} / ${total} 확인`; }
+  updateCount();
+  document.getElementById("resetChecks").addEventListener("click", () => {
+    done.clear(); localStorage.removeItem("lab-checks"); list.querySelectorAll("input").forEach(i => i.checked = false); updateCount();
+  });
+</script>
+</body>
+</html>
