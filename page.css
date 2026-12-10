@@ -60,6 +60,11 @@ body.page { background:#fff; }
 html { scroll-behavior:smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 #android { scroll-margin-top:16px; }
-.lead.vid { grid-template-columns:1fr; gap:40px; padding-bottom:72px; }
-.hero-video { margin:0; }
-.hero-video video { display:block; width:100%; aspect-ratio:16/9; border-radius:20px; background:#F4F2EE; box-shadow:0 1px 2px rgba(18,21,28,.06), 0 24px 60px -20px rgba(18,21,28,.25); }
+.lead.vid { grid-template-columns:1fr; gap:36px; padding:36px 0 72px; text-align:center; justify-items:center; }
+.lead.vid h1 { font-size:clamp(34px, 5.2vw, 60px); }
+.lead.vid p { margin-left:auto; margin-right:auto; max-width:30em; }
+.lead.vid .lede { margin-bottom:6px; }
+.lead.vid .stores { justify-content:center; }
+.hero-video { margin:0; width:100%; max-width:1000px; }
+.hero-video video { display:block; width:100%; aspect-ratio:16/9; border-radius:18px; background:#F4F2EE; border:1px solid #E7E2D8; box-shadow:0 30px 70px -30px rgba(18,21,28,.28); }
+@media (min-width:860px) { .lead.vid { padding:48px 0 96px; } }
